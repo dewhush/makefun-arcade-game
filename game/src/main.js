@@ -54,7 +54,8 @@ if (shot) {
 } else {
   const input = createInput(canvas, toField);
   let screen = SCREEN_TITLE;
-  let best = Number(localStorage.getItem(BEST_KEY)) || 0;
+  let best = 0;
+  try { best = Number(localStorage.getItem(BEST_KEY)) || 0; } catch { best = 0; }
   let shake = 0;
   let accumulator = 0;
   let last = performance.now();
@@ -89,7 +90,7 @@ if (shot) {
           screen = SCREEN_OVER;
           if (world.state.score > best) {
             best = world.state.score;
-            localStorage.setItem(BEST_KEY, String(best));
+            try { localStorage.setItem(BEST_KEY, String(best)); } catch { /* storage blocked: best lives in memory only */ }
           }
           status.textContent = `Game over. Final score ${world.state.score}, wave ${world.state.wave}. Press R to retry.`;
         }
